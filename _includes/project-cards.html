@@ -4,6 +4,9 @@
 .pc-card{display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.09);overflow:hidden;transition:box-shadow .2s,transform .2s;height:100%}
 .pc-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.15);transform:translateY(-3px)}
 .pc-media{height:150px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-size:2.1em;font-weight:700;letter-spacing:.04em;background:linear-gradient(135deg,#0f2433,#1f5f7a)}
+.pc-media{gap:22px}
+.pc-logo{height:64px;width:auto;max-width:120px}
+.pc-emoji{font-size:56px;line-height:1}
 .pc-media.dw{background:linear-gradient(135deg,#0b2a3d,#1b7fa8)}
 .pc-media.an{background:linear-gradient(135deg,#2b1d4a,#6a4fb3)}
 .pc-media.de{background:linear-gradient(135deg,#3b1d12,#f58506)}
@@ -27,13 +30,18 @@
 <li class="pc-item" data-cat="{{ cat }}" data-text="{{ post.title | downcase }} {{ blurb | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
 <a href="{{ post.url }}" style="text-decoration:none;color:inherit;display:block;height:100%">
 <article class="pc-card">
-<div class="pc-media {{ cls }}">{{ ico }}</div>
+<div class="pc-media {{ cls }}">
+{% if cls == "dw" %}<img src="https://cdn.simpleicons.org/snowflake/white" alt="Snowflake" class="pc-logo">
+{% elsif cls == "de" %}<img src="https://cdn.simpleicons.org/databricks/white" alt="Databricks" class="pc-logo"><span class="pc-emoji" role="img" aria-label="Hospital">&#127973;</span>
+{% elsif cls == "dv" %}<img src="https://cdn.simpleicons.org/tableau/white" alt="Tableau" class="pc-logo">
+{% else %}<img src="https://cdn.simpleicons.org/python/white" alt="Python" class="pc-logo">{% endif %}
+</div>
 <div class="pc-body">
-<p class="pc-label">{{ cat }}</p>
+<p class="pc-label">{{ cat }} &middot; {{ post.date | date: "%b %Y" }}</p>
 <h3 class="pc-title">{{ post.title }}</h3>
 <p class="pc-blurb">{{ blurb | truncatewords: 24 }}</p>
 <p class="pc-tags">{{ post.tags | join: " · " }}</p>
-<span class="pc-link">View Project &rsaquo;</span>
+<span class="pc-link">View case study &rsaquo;</span>
 </div>
 </article>
 </a>
