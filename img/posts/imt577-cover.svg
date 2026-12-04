@@ -2,7 +2,8 @@
 <rect width="1600" height="900" fill="#181a20"/>
 <text x="120" y="300" font-size="86" font-weight="700" fill="#ffffff">Snowflake Data</text>
 <text x="120" y="400" font-size="86" font-weight="700" fill="#ffffff">Warehouse</text>
-<text x="120" y="480" font-size="40" fill="#f08c00">Staging to star schema  |  ~187K sales rows</text>
+<text x="120" y="480" font-size="40" fill="#f08c00">Staging to star schema</text>
+<text x="120" y="535" font-size="40" fill="#f08c00">~187K sales rows fixed</text>
 <text x="120" y="780" font-size="30" fill="#9aa0ab">IMT 577  |  UW Information School  |  Spring 2026</text>
 <g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round">
 <line x1="1110" y1="450" x2="1110" y2="330"/>
