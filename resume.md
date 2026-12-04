@@ -26,13 +26,11 @@ permalink: /resume/
 
 - Unified 500+ employee reviews from Glassdoor, Indeed, Reddit, and YouTube into one Python (Pandas) dataset, standardizing five fields and removing 12% duplicates
 - Isolated the two issue categories driving the most negative sentiment via sentiment analysis (NLTK), topic extraction, and rating-trend comparison across employee groups
-- Developed a 5-view interactive Power BI dashboard covering sentiment score, department satisfaction, rating trends, and theme distribution across four filter dimensions
 
 **Data Analyst & Instructor**, CollegeWay (test-prep education firm), Taipei, Taiwan. Sep 2020 to Aug 2025
 
 - Designed the firm's first data infrastructure, consolidating four sources (~5,000 mock-test scores, 100,000+ message logs, enrollment, profiles) into 5 SQL tables
 - Cut twice-weekly reporting from two days of manual compilation to ~1 hour by automating ETL from Excel (VBA, pivot tables) into SQL, owning validation
-- Tracked mock-test score trends by student cohort in SQL, flagging stalled progress so instructors could target review sessions before exam dates
 
 ## Academic projects
 
@@ -41,7 +39,18 @@ permalink: /resume/
 - Architected a medallion lakehouse pipeline in Databricks (Spark SQL, PySpark, Delta Lake), joining 145,879 CMS Medicare inpatient records ($90.9B in payments) to Hospital General Information (2,899 of 2,906 hospitals matched)
 - Cataloged 28 data-quality issues and enforced Delta CHECK constraints, passing 32 automated validation checks reconciled against independent Pandas results to the cent
 - Built a case-mix-adjusted hospital payment index against 539 DRG median benchmarks: state levels from 0.84 (AR) to 1.45 (NY); urban premium shrank from 41% to 11% after adjustment
-- Quantified $8.6B (9.8% of non-Maryland payments) paid above DRG medians and flagged 51 outlier hospitals, mostly public safety-net systems, using IQR-based rules
+
+**Late Deliveries and 1-Star Reviews at Olist**, Personal project. 2026
+
+- Analyzed ~100,000 Olist orders in Python (pandas), re-derived every key number in SQL (DuckDB), and published two interactive Tableau dashboards
+- Showed 46% of late orders got a 1-star review vs 6.6% of on-time orders (7x), with lateness driven by geography rather than product category
+- Recommended fixing Rio de Janeiro first: bringing it to the national average would recover an estimated 250-360 one-star reviews
+
+**Snowflake Data Warehouse: Sales vs Targets**, Business Intelligence Systems (IMT 577), UW. Spring 2026
+
+- Built a Snowflake data warehouse from staging tables to a star schema, doing the warehouse build and fixes end to end
+- Found and fixed a wrong date key across ~187K sales rows and an inflated sales-target table; documented the fixes in a data-lineage appendix with verification queries
+- Analyzed sales against targets across six stores
 
 ## Skills
 
@@ -51,7 +60,7 @@ permalink: /resume/
 
 ## Education
 
-**University of Washington, Seattle**. Master of Science in Information Management (MSIM), GPA: 3.8. Relevant coursework: Business Intelligence Systems, Data Organization & Problem Solving, AI Foundations
+**University of Washington, Seattle**. Master of Science in Information Management (MSIM), GPA: 3.8. Relevant coursework: Business Intelligence Systems, Managing Business Intelligence, AI Foundations, Relational Database Management Systems (Winter 2027), Data Visualization: Design and Development (Winter 2027)
 
 **University of Washington, Seattle**. Bachelor of Arts in Communication, Minor in Business Administration, GPA: 3.75
 
