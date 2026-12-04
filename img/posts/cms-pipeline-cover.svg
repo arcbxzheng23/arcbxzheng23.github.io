@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="900" fill="#f6f4ef"/>
+<text x="106" y="150" font-size="24" fill="#a4501a" letter-spacing="1">THE PIPELINE</text>
+<text x="106" y="250" font-size="64" font-weight="700" fill="#14213d" font-family="Georgia, serif">Each layer is built from the one before it</text>
+<rect x="106" y="320" width="224" height="250" rx="16" fill="#fdfcfa" stroke="#d9d9d4" stroke-width="2"/>
+<text x="128" y="368" font-size="30" font-weight="700" fill="#14213d">Raw CSV</text>
+<text x="128" y="408" font-size="22" fill="#3d4656">145,879 rows; dollars</text>
+<text x="128" y="440" font-size="22" fill="#3d4656">are averages per</text>
+<text x="128" y="472" font-size="22" fill="#3d4656">patient</text>
+<text x="128" y="545" font-size="22" fill="#2a5a8a">CMS file</text>
+<polygon points="340,438 370,438 370,424 392,445 370,466 370,452 340,452" fill="#a4501a"/>
+<rect x="398" y="320" width="224" height="250" rx="16" fill="#fdfcfa" stroke="#d9d9d4" stroke-width="2"/>
+<text x="420" y="368" font-size="30" font-weight="700" fill="#14213d">Bronze</text>
+<text x="420" y="408" font-size="22" fill="#3d4656">Exact text copy,</text>
+<text x="420" y="440" font-size="22" fill="#3d4656">nothing guessed</text>
+<text x="420" y="545" font-size="22" fill="#2a5a8a">Notebook 01</text>
+<polygon points="632,438 662,438 662,424 684,445 662,466 662,452 632,452" fill="#a4501a"/>
+<rect x="690" y="320" width="224" height="250" rx="16" fill="#fdfcfa" stroke="#d9d9d4" stroke-width="2"/>
+<text x="712" y="368" font-size="30" font-weight="700" fill="#14213d">Silver</text>
+<text x="712" y="408" font-size="22" fill="#3d4656">Typed, cleaned, totals</text>
+<text x="712" y="440" font-size="22" fill="#3d4656">added, no rows</text>
+<text x="712" y="472" font-size="22" fill="#3d4656">deleted</text>
+<text x="712" y="545" font-size="22" fill="#2a5a8a">Notebook 02</text>
+<polygon points="924,438 954,438 954,424 976,445 954,466 954,452 924,452" fill="#a4501a"/>
+<rect x="982" y="320" width="224" height="250" rx="16" fill="#14213d" stroke="none" stroke-width="2"/>
+<text x="1004" y="368" font-size="30" font-weight="700" fill="#ffffff">Gold</text>
+<text x="1004" y="408" font-size="22" fill="#d6dbe6">Star schema,</text>
+<text x="1004" y="440" font-size="22" fill="#d6dbe6">benchmark, payment</text>
+<text x="1004" y="472" font-size="22" fill="#d6dbe6">index, summaries</text>
+<text x="1004" y="545" font-size="22" fill="#f08c3a">Notebooks 03, 04</text>
+<polygon points="1216,438 1246,438 1246,424 1268,445 1246,466 1246,452 1216,452" fill="#a4501a"/>
+<rect x="1274" y="320" width="224" height="250" rx="16" fill="#fdfcfa" stroke="#8a8f98" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="1296" y="368" font-size="30" font-weight="700" fill="#14213d">Python</text>
+<text x="1296" y="408" font-size="22" fill="#3d4656">Tests and regression</text>
+<text x="1296" y="440" font-size="22" fill="#3d4656">(next, Week 6)</text>
+<text x="1296" y="545" font-size="22" fill="#2a5a8a">Notebook 06</text>
+<rect x="106" y="610" width="1388" height="110" rx="12" fill="#e8eef3"/>
+<text x="150" y="660" font-size="24" fill="#14213d"><tspan font-weight="700">Second dataset:</tspan> Hospital General Information runs its own Bronze, Silver, Gold</text>
+<text x="150" y="696" font-size="24" fill="#14213d">in notebook 05 and joins Gold on CCN, adding star ratings and ownership.</text>
+</svg>
