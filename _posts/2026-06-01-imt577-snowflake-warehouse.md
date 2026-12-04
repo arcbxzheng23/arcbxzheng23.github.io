@@ -55,6 +55,16 @@ Each fix is written up in a data-lineage appendix: what was wrong, what changed,
 
 With the fixes in place, I compared sales against targets across six stores. The team compared members' visualizations at the end of the course to choose the ones used for business recommendations.
 
+### Team recommendations
+
+The group presentation (Aditi Anthapur, Ben Cheng, Selena Pol) looked at Stores 5 and 8 and made these recommendations:
+
+- **Keep both stores open.** Store 5 beat its 2013 target ($76.4M against $72.8M). Store 8 missed it ($30.7M against $40.3M) but is recovering in 2014. 2014 has 10 months of data, so the run-rate was annualized for the comparison with the 12-month targets.
+- **Where each store should focus.** Store 5 should expand high-margin categories such as Women's Formal and Jewelry. Store 8, an outlet, should concentrate promotions on its Friday and Saturday peaks.
+- **Bonus split.** From a $500,000 pool for 2013 and $400,000 for 2014, shared by each store's Men's and Women's Casual sales: Store 5 gets $325,917 (2013) and $250,997 (2014), Store 8 gets $174,083 and $149,003.
+- **Day-of-week pattern.** Sales peak on weekends and Thursday, mostly from Men's and Women's Formal wear. Store 8's sales change little across days.
+- **Growth.** Prefer entering new states over adding a second store in a state the chain already serves. Stores that stand alone in their state average $119.8M, against $84.6M for stores that share a state. Differentiate Stores 8 and 21, which share Arkansas, by product mix or format so they stop competing for the same shoppers.
+
 ---
 
 # 04. Selected SQL
