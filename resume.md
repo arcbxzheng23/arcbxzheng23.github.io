@@ -7,6 +7,8 @@ permalink: /resume/
 
 # Ben Cheng
 
+<p><a href="{{ site.baseurl }}/docs/Ben_Cheng_Resume.pdf" download>Download PDF</a></p>
+
 <p>Seattle, WA | (206) 601-6942 | benson97254@gmail.com | <a href="https://www.linkedin.com/in/bencheng23/">LinkedIn</a> | <a href="https://github.com/arcbxzheng23">GitHub</a></p>
 
 ## Work experience
