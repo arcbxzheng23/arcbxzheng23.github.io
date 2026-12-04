@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Medicare Inpatient Cost Variation (Databricks Lakehouse)
-image: "/posts/cms-pipeline-cover.svg"
+image: "/posts/cms-pipeline-cover.png"
 tags: [Databricks, Spark SQL, Python, Data Engineering]
 featured: true
 headline: "Same inpatient procedure, very different prices. A Databricks lakehouse pipeline on 146K CMS records (in progress)."
