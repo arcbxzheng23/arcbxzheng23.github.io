@@ -1,0 +1,26 @@
+name: Place resume PDF
+on:
+  push:
+    paths:
+      - "resume-pdf.b64"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode PDF
+        run: |
+          mkdir -p docs
+          base64 -d resume-pdf.b64 > docs/Ben_Cheng_Resume.pdf
+          git rm -q --cached resume-pdf.b64 || true
+          rm resume-pdf.b64
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add docs/Ben_Cheng_Resume.pdf
+          git commit -m "Add resume PDF" || exit 0
+          git push
