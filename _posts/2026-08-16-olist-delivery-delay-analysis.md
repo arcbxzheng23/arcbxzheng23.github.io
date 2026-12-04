@@ -3,23 +3,11 @@ layout: post
 title: How Late Deliveries Drive 1-Star Reviews at Olist
 image: "/posts/olist-delivery-cover.png"
 tags: [Python, SQL, DuckDB, Tableau]
+featured: true
+headline: "Late orders get a 1-star review 7x as often (46% vs 6.6%). Fixing Rio de Janeiro alone could recover 250-360 one-star reviews."
 ---
 
 In this project I analyzed about 100,000 orders from Olist, a Brazilian e-commerce marketplace, to answer two questions: how much do late deliveries cost in customer satisfaction, and where should Olist fix them first?
-
-# Table of Contents
-
-- [00. Project Overview](#overview-main)
-    - [Context](#overview-context)
-    - [Actions](#overview-actions)
-    - [Results](#overview-results)
-- [01. Data Overview & Preparation](#data-overview)
-- [02. Late Deliveries vs Review Scores](#reviews)
-- [03. Where Late Deliveries Happen](#geography)
-- [04. Recommendation & Impact](#recommendation)
-- [05. Next Steps](#next-steps)
-
----
 
 # 00. Project Overview <a name="overview-main"></a>
 
@@ -94,3 +82,4 @@ Late deliveries are the single biggest driver of 1-star reviews, and they are a 
 - Estimate what a late order is worth in lost repeat purchases
 
 The full code (pandas exploration notebook, DuckDB SQL layer, and Tableau build notes) is on [GitHub](https://github.com/arcbxzheng23/olist-delivery-analysis).
+
