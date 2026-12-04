@@ -1,0 +1,23 @@
+name: Place CMS cover
+on:
+  push:
+    paths:
+      - ".github/workflows/place-cms-cover.yml"
+permissions:
+  contents: write
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch image
+        run: |
+          curl -sfL "https://lh7-us.googleusercontent.com/docsdf/AFQj2d6xmmXAujj6x1Cf9i640ij3LgyHTqfobfMcpkT2WZGcHeADLqxB3pjWLPiq-vJD2LcdTHLC7eqK7PytqX4XGABICmVuuBlvWvtYGJZcvYhELQwCoMUtBCe7sN7UHBMs5IxU3Xksa_-CQFhS-YuD6tGO__CzfdzCwQlCJIEMSV6FTShv=s1600" -o img/posts/cms-medicare-cover.png
+          file img/posts/cms-medicare-cover.png
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add img/posts/cms-medicare-cover.png
+          git commit -m "Update CMS cover image" || exit 0
+          git push
