@@ -2,12 +2,11 @@
 layout: default
 ---
 
-{% assign found = false %}
-{% for p in site.posts %}
-  {% if found and next_post == blank %}{% assign next_post = p %}{% endif %}
-  {% if p.url == page.url %}{% assign found = true %}{% endif %}
-{% endfor %}
-{% if next_post == blank %}{% assign next_post = site.posts.first %}{% endif %}
+{% assign cur = 0 %}
+{% for p in site.posts %}{% if p.url == page.url %}{% assign cur = forloop.index0 %}{% endif %}{% endfor %}
+{% assign ni = cur | plus: 1 %}
+{% if ni >= site.posts.size %}{% assign ni = 0 %}{% endif %}
+{% assign next_post = site.posts[ni] %}
 <div class="container">
     <div class="row">
         <article class="col col-12 col-t-12 post">
@@ -37,7 +36,7 @@ layout: default
                 </div>
                 <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin:56px 0 0;padding-top:28px;border-top:1px solid rgba(255,255,255,.15);">
                     <a href="{{ site.baseurl }}/projects/" style="color:#f58506;font-weight:700;">&lsaquo; Back to all projects</a>
-                    {% if next_post != blank and next_post.url != page.url %}
+                    {% if next_post.url != page.url %}
                     <a href="{{ site.baseurl }}{{ next_post.url }}" style="color:#f58506;font-weight:700;">Read next project: {{ next_post.title | escape }} &rsaquo;</a>
                     {% endif %}
                 </div>
