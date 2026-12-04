@@ -32,7 +32,7 @@
 <rect x="1274" y="320" width="224" height="250" rx="16" fill="#fdfcfa" stroke="#8a8f98" stroke-width="2" stroke-dasharray="8 6"/>
 <text x="1296" y="368" font-size="30" font-weight="700" fill="#14213d">Python</text>
 <text x="1296" y="408" font-size="22" fill="#3d4656">Tests and regression</text>
-<text x="1296" y="440" font-size="22" fill="#3d4656">(next, Week 6)</text>
+<text x="1296" y="440" font-size="22" fill="#3d4656">(done, Week 6)</text>
 <text x="1296" y="545" font-size="22" fill="#2a5a8a">Notebook 06</text>
 <rect x="106" y="610" width="1388" height="110" rx="12" fill="#e8eef3"/>
 <text x="150" y="660" font-size="24" fill="#14213d"><tspan font-weight="700">Second dataset:</tspan> Hospital General Information runs its own Bronze, Silver, Gold</text>
