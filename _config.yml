@@ -17,7 +17,7 @@ url: "" # the base hostname & protocol for your site, e.g. http://example.com
 # About Section
 subtitle: Data Analytics <span style="color:#f58506"> Portfolio </span>
 location: "Seattle, WA, USA"
-resume_url: /docs/ben-cheng-resume.pdf
+resume_url: /resume/
 avatar_image: /img/profile_picture.JPG
 
 #-------------------------------
