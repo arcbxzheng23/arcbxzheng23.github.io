@@ -1,0 +1,23 @@
+name: Place CMS pipeline cover
+on:
+  push:
+    paths:
+      - ".github/workflows/place-cms-pipeline.yml"
+permissions:
+  contents: write
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch image
+        run: |
+          curl -sfL "https://lh7-us.googleusercontent.com/docsdf/AFQj2d5CspL1JELTyomEymM89LKp9BbXcNStpIFw0TGETG3fOk95yMJccjihat7yJjS_pHOvCSLC1ig9Wx-57_hqdZEML2I5cgUqo7dMM86Po_PrDSvJ7HxozhbmWzzLrQGhR5tQcvreQry-t5VGg2TKEH_8z1fJOJkmLgpasp9MsIB9Tekn=s1600" -o img/posts/cms-pipeline-cover.png
+          file img/posts/cms-pipeline-cover.png
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add img/posts/cms-pipeline-cover.png
+          git commit -m "Add CMS pipeline cover (slide image)" || exit 0
+          git push
