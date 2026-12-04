@@ -3,23 +3,11 @@ layout: post
 title: Medicare Inpatient Cost Variation (Databricks Lakehouse)
 image: "/posts/cms-medicare-cover.png"
 tags: [Databricks, Spark SQL, Python, Data Engineering]
+featured: true
+headline: "Same inpatient procedure, very different prices. A Databricks lakehouse pipeline on 146K CMS records (in progress)."
 ---
 
 How much does the same inpatient procedure cost across hospitals and regions, and where are the biggest outliers and savings opportunities? This project answers that with an end-to-end lakehouse pipeline on CMS Medicare data. *This is an ongoing project (IMT 600 Independent Study, Autumn 2026), and this page will be updated as new layers are completed.*
-
-# Table of Contents
-
-- [00. Project Overview](#overview-main)
-    - [Context](#overview-context)
-    - [Actions](#overview-actions)
-    - [Progress](#overview-progress)
-- [01. The Data](#data)
-- [02. Architecture](#architecture)
-- [03. Bronze Layer](#bronze)
-- [04. Silver Layer](#silver)
-- [05. Roadmap](#roadmap)
-
----
 
 # 00. Project Overview <a name="overview-main"></a>
 
@@ -106,3 +94,4 @@ The Silver layer turns Bronze's raw strings into a typed, analysis-ready table a
 - Tableau dashboard and written findings report
 
 Code, notebooks, and data quality logs are on [GitHub](https://github.com/arcbxzheng23/cms-medicare-cost-variation).
+
