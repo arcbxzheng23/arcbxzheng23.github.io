@@ -1,0 +1,42 @@
+{% comment %}Project card grid. include.only_featured = true shows featured posts only.{% endcomment %}
+<style>
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:32px;margin:0;padding:0;list-style:none}
+.pc-card{display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.09);overflow:hidden;transition:box-shadow .2s,transform .2s;height:100%}
+.pc-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.15);transform:translateY(-3px)}
+.pc-media{height:150px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-size:2.1em;font-weight:700;letter-spacing:.04em;background:linear-gradient(135deg,#0f2433,#1f5f7a)}
+.pc-media.dw{background:linear-gradient(135deg,#0b2a3d,#1b7fa8)}
+.pc-media.an{background:linear-gradient(135deg,#2b1d4a,#6a4fb3)}
+.pc-media.de{background:linear-gradient(135deg,#3b1d12,#f58506)}
+.pc-media.dv{background:linear-gradient(135deg,#0c3b2e,#1fa67a)}
+.pc-body{display:flex;flex-direction:column;flex:1;padding:24px 24px 26px}
+.pc-label{font-size:.78em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f58506;margin:0 0 12px}
+.pc-title{font-size:1.3em;line-height:1.3;font-weight:700;margin:0 0 14px;color:#111}
+.pc-blurb{color:#555;line-height:1.6;margin:0 0 20px;font-size:.98em;flex:1}
+.pc-link{font-weight:700;color:#f58506;text-decoration:none}
+.pc-card:hover .pc-link{text-decoration:underline}
+.pc-tags{margin:0 0 16px;color:#888;font-size:.85em}
+</style>
+<ul class="pc-grid" id="pc-grid">
+{% for post in site.posts %}
+{% if include.only_featured and post.featured != true %}{% continue %}{% endif %}
+{% if post.tags contains "Star Schema" %}{% assign cat = "Data Warehousing" %}{% assign cls = "dw" %}{% assign ico = "SQL" %}
+{% elsif post.tags contains "Data Engineering" %}{% assign cat = "Data Engineering" %}{% assign cls = "de" %}{% assign ico = "ETL" %}
+{% elsif post.tags contains "Data Viz" %}{% assign cat = "Dashboard" %}{% assign cls = "dv" %}{% assign ico = "BI" %}
+{% else %}{% assign cat = "Analysis" %}{% assign cls = "an" %}{% assign ico = "PY" %}{% endif %}
+{% if post.headline %}{% assign blurb = post.headline %}{% else %}{% assign blurb = post.excerpt | strip_html | strip_newlines | truncatewords: 26 %}{% endif %}
+<li class="pc-item" data-cat="{{ cat }}" data-text="{{ post.title | downcase }} {{ blurb | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
+<a href="{{ post.url }}" style="text-decoration:none;color:inherit;display:block;height:100%">
+<article class="pc-card">
+<div class="pc-media {{ cls }}">{{ ico }}</div>
+<div class="pc-body">
+<p class="pc-label">{{ cat }}</p>
+<h3 class="pc-title">{{ post.title }}</h3>
+<p class="pc-blurb">{{ blurb | truncatewords: 24 }}</p>
+<p class="pc-tags">{{ post.tags | join: " · " }}</p>
+<span class="pc-link">View Project &rsaquo;</span>
+</div>
+</article>
+</a>
+</li>
+{% endfor %}
+</ul>
