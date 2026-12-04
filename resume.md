@@ -3,7 +3,7 @@ layout: default
 title: Resume
 permalink: /resume/
 ---
-<div class="container" style="max-width:760px;margin:48px auto 96px;line-height:1.65;">
+<div class="container" markdown="1" style="max-width:760px;margin:48px auto 96px;line-height:1.65;">
 
 # Ben Cheng
 
