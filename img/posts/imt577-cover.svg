@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="900" fill="#181a20"/>
+<text x="120" y="300" font-size="86" font-weight="700" fill="#ffffff">Snowflake Data</text>
+<text x="120" y="400" font-size="86" font-weight="700" fill="#ffffff">Warehouse</text>
+<text x="120" y="480" font-size="40" fill="#f08c00">Staging to star schema  |  ~187K sales rows</text>
+<text x="120" y="780" font-size="30" fill="#9aa0ab">IMT 577  |  UW Information School  |  Spring 2026</text>
+<g stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round">
+<line x1="1110" y1="450" x2="1110" y2="330"/>
+<line x1="1110" y1="450" x2="1110" y2="570"/>
+<line x1="1110" y1="450" x2="960" y2="450"/>
+<line x1="1110" y1="450" x2="1260" y2="450"/>
+</g>
+<rect x="1010" y="395" width="200" height="110" rx="10" fill="#f08c00"/>
+<text x="1110" y="460" font-size="32" font-weight="700" fill="#181a20" text-anchor="middle">Fact</text>
+<rect x="1010" y="215" width="200" height="90" rx="10" fill="#c3c8d2"/>
+<text x="1110" y="272" font-size="28" font-weight="700" fill="#181a20" text-anchor="middle">Dimension</text>
+<rect x="1010" y="595" width="200" height="90" rx="10" fill="#c3c8d2"/>
+<text x="1110" y="652" font-size="28" font-weight="700" fill="#181a20" text-anchor="middle">Dimension</text>
+<rect x="760" y="405" width="180" height="90" rx="10" fill="#c3c8d2"/>
+<text x="850" y="462" font-size="28" font-weight="700" fill="#181a20" text-anchor="middle">Dimension</text>
+<rect x="1280" y="405" width="180" height="90" rx="10" fill="#c3c8d2"/>
+<text x="1370" y="462" font-size="28" font-weight="700" fill="#181a20" text-anchor="middle">Dimension</text>
+</svg>
