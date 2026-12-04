@@ -6,15 +6,9 @@ layout: default
     <h2 style="margin:0 0 16px;">About me</h2>
     <p style="font-size:1.1em;margin:0;">Hi, I'm Ben! I'm finishing my MSIM at the UW Information School (graduating June 2027). My favorite part of this work is the moment a messy dataset finally gives up its story, and I use SQL, Python and Tableau to get there. Before grad school I spent five years at an education company, first teaching, then doing data analysis full time. Now I'm looking for data and business analyst roles where I can keep doing exactly that.</p>
   </section>
-  <section style="max-width:720px;margin:0 auto 96px;">
-    <h2 style="margin:0 0 32px;">Selected projects</h2>
-    {% assign featured = site.posts | where: "featured", true %}
-    {% for post in featured %}
-    <article style="margin-bottom:48px;">
-      <h3 style="margin:0 0 8px;"><a href="{{ post.url }}">{{ post.title }}</a></h3>
-      <p style="margin:0 0 10px;font-size:1.2em;font-weight:700;color:#f58506;line-height:1.4;">{{ post.headline }}</p>
-      <p style="margin:0;color:#777;font-size:0.95em;">{{ post.tags | join: " · " }}</p>
-    </article>
-    {% endfor %}
+  <section style="max-width:1000px;margin:0 auto 96px;">
+    <h2 style="margin:0 0 12px;">Selected projects</h2>
+    <p style="margin:0 0 36px;color:#666;">Hands-on analytics work with SQL, Python and Tableau. <a href="/projects/" style="color:#f58506;font-weight:700;">See all projects &rsaquo;</a></p>
+    {% include project-cards.html only_featured=true %}
   </section>
 </div>
