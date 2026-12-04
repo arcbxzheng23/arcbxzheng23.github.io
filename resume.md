@@ -7,7 +7,7 @@ permalink: /resume/
 
 # Ben Cheng
 
-Seattle, WA | (206) 601-6942 | benson97254@gmail.com | [LinkedIn](https://www.linkedin.com/in/bencheng23/) | [GitHub](https://github.com/arcbxzheng23)
+<p>Seattle, WA | (206) 601-6942 | benson97254@gmail.com | <a href="https://www.linkedin.com/in/bencheng23/">LinkedIn</a> | <a href="https://github.com/arcbxzheng23">GitHub</a></p>
 
 ## Work experience
 
