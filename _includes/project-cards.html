@@ -3,7 +3,7 @@
 .pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:32px;margin:0;padding:0;list-style:none}
 .pc-card{display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.09);overflow:hidden;transition:box-shadow .2s,transform .2s;height:100%}
 .pc-card:hover{box-shadow:0 8px 28px rgba(0,0,0,.15);transform:translateY(-3px)}
-.pc-media{height:150px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-size:2.1em;font-weight:700;letter-spacing:.04em;background:linear-gradient(135deg,#0f2433,#1f5f7a)}
+.pc-media{height:190px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);font-size:2.1em;font-weight:700;letter-spacing:.04em;background:linear-gradient(135deg,#0f2433,#1f5f7a)}
 .pc-media{gap:22px}
 .pc-logo{height:64px;width:auto;max-width:120px}
 .pc-emoji{font-size:56px;line-height:1}
@@ -23,19 +23,14 @@
 {% for post in site.posts %}
 {% if include.only_featured and post.featured != true %}{% continue %}{% endif %}
 {% if post.tags contains "Star Schema" %}{% assign cat = "Data Warehousing" %}{% assign cls = "dw" %}{% assign ico = "SQL" %}
-{% elsif post.tags contains "Data Engineering" %}{% assign cat = "Data Engineering" %}{% assign cls = "de" %}{% assign ico = "ETL" %}
+{% elsif post.tags contains "Data Engineering" %}{% assign cat = "Data Engineering & Analysis" %}{% assign cls = "de" %}{% assign ico = "ETL" %}
 {% elsif post.tags contains "Data Viz" %}{% assign cat = "Dashboard" %}{% assign cls = "dv" %}{% assign ico = "BI" %}
 {% else %}{% assign cat = "Analysis" %}{% assign cls = "an" %}{% assign ico = "PY" %}{% endif %}
 {% if post.headline %}{% assign blurb = post.headline %}{% else %}{% assign blurb = post.excerpt | strip_html | strip_newlines | truncatewords: 26 %}{% endif %}
 <li class="pc-item" data-cat="{{ cat }}" data-text="{{ post.title | downcase }} {{ blurb | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
 <a href="{{ post.url }}" style="text-decoration:none;color:inherit;display:block;height:100%">
 <article class="pc-card">
-<div class="pc-media {{ cls }}">
-{% if cls == "dw" %}<img src="https://cdn.simpleicons.org/snowflake/white" alt="Snowflake" class="pc-logo">
-{% elsif cls == "de" %}<img src="https://cdn.simpleicons.org/databricks/white" alt="Databricks" class="pc-logo"><span class="pc-emoji" role="img" aria-label="Hospital">&#127973;</span>
-{% elsif cls == "dv" %}<span class="pc-emoji" role="img" aria-label="Dashboard">&#128202;</span>
-{% else %}<img src="https://cdn.simpleicons.org/python/white" alt="Python" class="pc-logo">{% endif %}
-</div>
+<div class="pc-media {{ cls }}" role="img" aria-label="{{ post.title | escape }} cover"{% if post.image %} style="background-image:url('{{ post.image | prepend: '/img' }}');background-size:cover;background-position:center;"{% endif %}></div>
 <div class="pc-body">
 <p class="pc-label">{{ cat }} &middot; {% if post.headline contains "in progress" %}Last updated {% endif %}{{ post.date | date: "%b %Y" }}</p>
 <h3 class="pc-title">{{ post.title }}</h3>
