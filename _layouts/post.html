@@ -1,0 +1,47 @@
+---
+layout: default
+---
+
+{% assign found = false %}
+{% for p in site.posts %}
+  {% if found and next_post == blank %}{% assign next_post = p %}{% endif %}
+  {% if p.url == page.url %}{% assign found = true %}{% endif %}
+{% endfor %}
+{% if next_post == blank %}{% assign next_post = site.posts.first %}{% endif %}
+<div class="container">
+    <div class="row">
+        <article class="col col-12 col-t-12 post">
+            <div class="post-content">
+                <nav style="margin:0 0 20px;font-size:.95em;" aria-label="Breadcrumb">
+                    <a href="{{ site.baseurl }}/" style="color:#f58506;">Home</a> &rsaquo;
+                    <a href="{{ site.baseurl }}/projects/" style="color:#f58506;">Projects</a> &rsaquo;
+                    <span style="opacity:.8;">{{ page.title | escape }}</span>
+                </nav>
+                <div class="post-head">
+                    {% if page.tags.size >= 1 %}
+                    <div class="post-tag">
+                        {% for tag in page.tags %}
+                        <a href="{{ site.baseurl }}/tags#{{tag}}" class="tag">{{ tag }}</a>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                    <h1 class="post-title">{{ page.title | escape }}</h1>
+                    <div class="post-info">
+                        <div class="post-time">
+                            <span class="page__meta"><i class="ion ion-md-time"></i>{% include read-time.html %} &nbsp;&middot;&nbsp; Last updated {{ page.date | date: "%B %-d, %Y" }}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="post-body">
+                    {{ content }}
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;margin:56px 0 0;padding-top:28px;border-top:1px solid rgba(255,255,255,.15);">
+                    <a href="{{ site.baseurl }}/projects/" style="color:#f58506;font-weight:700;">&lsaquo; Back to all projects</a>
+                    {% if next_post != blank and next_post.url != page.url %}
+                    <a href="{{ site.baseurl }}{{ next_post.url }}" style="color:#f58506;font-weight:700;">Read next project: {{ next_post.title | escape }} &rsaquo;</a>
+                    {% endif %}
+                </div>
+            </div>
+        </article>
+    </div>
+</div>
