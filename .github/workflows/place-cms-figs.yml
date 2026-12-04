@@ -1,0 +1,25 @@
+name: Place CMS figures
+on:
+  push:
+    paths:
+      - ".github/workflows/place-cms-figs.yml"
+permissions:
+  contents: write
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch images
+        run: |
+          curl -sfL "https://lh7-us.googleusercontent.com/docsdf/AFQj2d6OBOQXaTvM6i8gPYUcTn7KWtwkBd24-ysPGvF0KE0BM06brlNvpvyRzCJBmODaOGoa7ADuhK14fhbYDSiGI8hw1UwBEdsyNG2xVWT3WHqsUfKObocyJCJQ9t_WLvOiGl31aoZoXHzzbfVgWOMBOsePSHqbRwOcNFU0MXozmypsaSw7=s1600" -o img/posts/cms-fig-index-spread.png
+          curl -sfL "https://lh7-us.googleusercontent.com/docsdf/AFQj2d7HlmQrVhieFKj2yXjBUYUrJoK-PJFxSD7ycQOsKX68qZgz-g9eduf5-lzsKbUdLkChuWE7zBPD8eCk5QToGvSQ5A_O-CIt4dkhQkVU9eMGegj0O-wY5lfZL49FqhKbU4rRBAmJ5GkDlk282TCAdMudVCp185_lS56Zh3eJYeUNgTXV=s1600" -o img/posts/cms-fig-factors.png
+          curl -sfL "https://lh7-us.googleusercontent.com/docsdf/AFQj2d6MVAZe_9tAzcIrqMb1OC0sqM1B56ZIVY81sXRd9l4HIC-8p7FX7nTHCUwtj_TUI0BS-BWC9hzckLWOr5A-wiUVrRUEBIAAXUuCQJoW4O3cEwwK5WAaijCImGmkSIbd-UyLMusbyJNxDN0_k4U2em5L_mi79Hp3P3X-H0cx_ZQHutCk=s1600" -o img/posts/cms-fig-after-adjustments.png
+          file img/posts/cms-fig-*.png
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add img/posts/cms-fig-*.png
+          git commit -m "Add CMS figures from deck" || exit 0
+          git push
