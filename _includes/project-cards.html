@@ -33,11 +33,11 @@
 <div class="pc-media {{ cls }}">
 {% if cls == "dw" %}<img src="https://cdn.simpleicons.org/snowflake/white" alt="Snowflake" class="pc-logo">
 {% elsif cls == "de" %}<img src="https://cdn.simpleicons.org/databricks/white" alt="Databricks" class="pc-logo"><span class="pc-emoji" role="img" aria-label="Hospital">&#127973;</span>
-{% elsif cls == "dv" %}<img src="https://cdn.simpleicons.org/tableau/white" alt="Tableau" class="pc-logo">
+{% elsif cls == "dv" %}<span class="pc-emoji" role="img" aria-label="Dashboard">&#128202;</span>
 {% else %}<img src="https://cdn.simpleicons.org/python/white" alt="Python" class="pc-logo">{% endif %}
 </div>
 <div class="pc-body">
-<p class="pc-label">{{ cat }} &middot; {{ post.date | date: "%b %Y" }}</p>
+<p class="pc-label">{{ cat }} &middot; {% if post.headline contains "in progress" %}Last updated {% endif %}{{ post.date | date: "%b %Y" }}</p>
 <h3 class="pc-title">{{ post.title }}</h3>
 <p class="pc-blurb">{{ blurb | truncatewords: 24 }}</p>
 <p class="pc-tags">{{ post.tags | join: " · " }}</p>
