@@ -34,7 +34,7 @@ Before sales could be compared with targets, the data had to be staged, modeled 
 
 # 01. Build
 
-The warehouse was built from staging tables into a star schema.
+The warehouse was built from staging tables into a star schema. Three fact tables sit on top of the dimension tables: actual sales (`Fact_SalesActual`), product sales targets (`Fact_ProductSalesTarget`) and store, reseller and channel sales targets (`Fact_SRCSalesTarget`). Each fact table has foreign keys to its dimensions, and any row that cannot be matched to a dimension lands on an "Unknown" member (-1) instead of being dropped.
 
 ---
 
@@ -57,6 +57,64 @@ With the fixes in place, I compared sales against targets across six stores. The
 
 ---
 
-# 04. Tools
+# 04. Selected SQL
+
+Excerpts from my fact-load submission (assignment 7.11), trimmed for length.
+
+### Loading actual sales into the fact table
+
+Every dimension key is looked up from staging. A missing match becomes the Unknown member (-1), and unit price divides by `NULLIF` so a zero quantity cannot break the load.
+
+```sql
+INSERT INTO Fact_SalesActual (
+    DimProductID, DimStoreID, DimResellerID, DimCustomerID, DimChannelID,
+    DimSaleDateID, DimLocationID, SalesHeaderID, SalesDetailID,
+    SaleAmount, SaleQuantity, SaleUnitPrice, SaleExtendedCost, SaleTotalProfit
+)
+SELECT
+    COALESCE(p.DimProductID,   -1),
+    COALESCE(s.DimStoreID,     -1),
+    COALESCE(r.DimResellerID,  -1),
+    COALESCE(cu.DimCustomerID, -1),
+    COALESCE(ch.DimChannelID,  -1),
+    COALESCE(d.DATE_PKEY,      -1)                                    AS DimSaleDateID,
+    COALESCE(s.DimLocationID, cu.DimLocationID, r.DimLocationID, -1),
+    sd.SalesHeaderID,
+    sd.SalesDetailID,
+    COALESCE(sd.SalesAmount, 0),
+    COALESCE(sd.SalesQuantity, 0),
+    COALESCE(sd.SalesAmount / NULLIF(sd.SalesQuantity, 0), 0),
+    COALESCE(sd.SalesQuantity * p.ProductCost, 0),
+    COALESCE(sd.SalesAmount - (sd.SalesQuantity * p.ProductCost), 0)
+FROM STAGING.STAGING_SALESDETAIL sd
+JOIN      STAGING.STAGING_SALESHEADER sh ON sh.SalesHeaderID = sd.SalesHeaderID
+LEFT JOIN Dim_Product  p  ON p.ProductID     = sd.ProductID
+LEFT JOIN Dim_Store    s  ON s.SourceStoreID = sh.StoreID
+LEFT JOIN Dim_Reseller r  ON r.ResellerID    = sh.ResellerID
+LEFT JOIN Dim_Customer cu ON cu.CustomerID   = sh.CustomerID
+LEFT JOIN Dim_Channel  ch ON ch.ChannelID    = sh.ChannelID
+LEFT JOIN Dim_Date     d  ON d.Date          = TO_DATE(sh.Date, 'MM/DD/YY');
+```
+
+### Checking how many rows fell back to Unknown
+
+A fact row that lands on -1 means a lookup failed, so this query counts them per dimension after every load.
+
+```sql
+SELECT
+    SUM(CASE WHEN DimProductID  = -1 THEN 1 ELSE 0 END) AS unknown_product,
+    SUM(CASE WHEN DimStoreID    = -1 THEN 1 ELSE 0 END) AS unknown_store,
+    SUM(CASE WHEN DimResellerID = -1 THEN 1 ELSE 0 END) AS unknown_reseller,
+    SUM(CASE WHEN DimCustomerID = -1 THEN 1 ELSE 0 END) AS unknown_customer,
+    SUM(CASE WHEN DimChannelID  = -1 THEN 1 ELSE 0 END) AS unknown_channel,
+    SUM(CASE WHEN DimSaleDateID = -1 THEN 1 ELSE 0 END) AS unknown_date,
+    SUM(CASE WHEN DimLocationID = -1 THEN 1 ELSE 0 END) AS unknown_location,
+    COUNT(*) AS total_rows
+FROM Fact_SalesActual;
+```
+
+---
+
+# 05. Tools
 
 Snowflake, SQL, star-schema modeling, data lineage documentation.
