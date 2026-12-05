@@ -22,15 +22,15 @@
 <ul class="pc-grid" id="pc-grid">
 {% for post in site.posts %}
 {% if include.only_featured and post.featured != true %}{% continue %}{% endif %}
-{% if post.tags contains "Star Schema" %}{% assign cat = "Data Warehousing" %}{% assign cls = "dw" %}{% assign ico = "SQL" %}
-{% elsif post.tags contains "Data Engineering" %}{% assign cat = "Data Engineering & Analysis" %}{% assign cls = "de" %}{% assign ico = "ETL" %}
-{% elsif post.tags contains "Data Viz" %}{% assign cat = "Dashboard" %}{% assign cls = "dv" %}{% assign ico = "BI" %}
-{% else %}{% assign cat = "Analysis" %}{% assign cls = "an" %}{% assign ico = "PY" %}{% endif %}
+{% if post.tags contains "Star Schema" %}{% assign cat = "Data Warehousing" %}{% assign cls = "dw" %}{% assign cover = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Technician_with_laptop_working_on_server_rack_at_NERSC.jpg/960px-Technician_with_laptop_working_on_server_rack_at_NERSC.jpg" %}{% assign ico = "SQL" %}
+{% elsif post.tags contains "Data Engineering" %}{% assign cat = "Data Engineering & Analysis" %}{% assign cls = "de" %}{% assign cover = "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Corridor_on_the_second_level_-_N%C3%84L_hospital_1.jpg/960px-Corridor_on_the_second_level_-_N%C3%84L_hospital_1.jpg" %}{% assign ico = "ETL" %}
+{% elsif post.tags contains "Data Viz" %}{% assign cat = "Dashboard" %}{% assign cls = "dv" %}{% assign cover = "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/PSM_V69_D126_Seismographic_records_of_the_1906_san_francisco_earthquake.png/960px-PSM_V69_D126_Seismographic_records_of_the_1906_san_francisco_earthquake.png" %}{% assign ico = "BI" %}
+{% else %}{% assign cat = "Analysis" %}{% assign cls = "an" %}{% assign cover = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Delivery_of_parcels_to_an_Allegro_parcel_locker_AL005ETM._Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg/960px-Delivery_of_parcels_to_an_Allegro_parcel_locker_AL005ETM._Tomasz%C3%B3w_Mazowiecki%2C_Poland.jpg" %}{% assign ico = "PY" %}{% endif %}
 {% if post.headline %}{% assign blurb = post.headline %}{% else %}{% assign blurb = post.excerpt | strip_html | strip_newlines | truncatewords: 26 %}{% endif %}
 <li class="pc-item" data-cat="{{ cat }}" data-text="{{ post.title | downcase }} {{ blurb | downcase | escape }} {{ post.tags | join: ' ' | downcase }}">
 <a href="{{ post.url }}" style="text-decoration:none;color:inherit;display:block;height:100%">
 <article class="pc-card">
-<div class="pc-media {{ cls }}" role="img" aria-label="{{ post.title | escape }} cover"{% if post.image %} style="background-image:url('{{ post.image | prepend: '/img' }}');background-size:cover;background-position:center;"{% endif %}></div>
+<div class="pc-media {{ cls }}" role="img" aria-label="{{ post.title | escape }} cover"style="background-image:url('{{ cover }}');background-size:cover;background-position:center;"></div>
 <div class="pc-body">
 <p class="pc-label">{{ cat }} &middot; {% if post.headline contains "in progress" %}Last updated {% endif %}{{ post.date | date: "%b %Y" }}</p>
 <h3 class="pc-title">{{ post.title }}</h3>
