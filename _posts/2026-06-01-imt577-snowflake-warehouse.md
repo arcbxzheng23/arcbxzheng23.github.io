@@ -1,10 +1,10 @@
 ---
 layout: post
-title: "Snowflake Data Warehouse: Sales vs Targets (IMT 577)"
+title: "Snowflake Data Warehouse: Sales vs Targets"
 image: "/posts/imt577-cover.svg"
 tags: [Snowflake, SQL, Data Warehousing, Star Schema]
 featured: true
-headline: "Built a Snowflake warehouse from staging to star schema, then found and fixed a wrong date key across ~187K sales rows and an inflated sales-target table."
+headline: "Sales vs target numbers mean nothing until the data is clean. I built a Snowflake star-schema warehouse, fixed a wrong date key on ~187K sales rows and an inflated target table, and used it to compare sales with targets across six stores."
 ---
 
 A course project from Business Intelligence Systems (IMT 577, UW Information School, Spring 2026). The goal was to turn raw sales and target data into a Snowflake data warehouse that can answer one question reliably: how do sales compare with targets across stores?
