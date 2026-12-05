@@ -3,6 +3,7 @@ layout: post
 title: Earthquake Tracking Dashboard Using Tableau
 image: "/posts/tableau-map-image.png"
 tags: [Tableau, Data Viz]
+headline: "Raw earthquake tables are hard to scan for patterns. This Tableau dashboard maps 30 days of global activity by location, magnitude and region, so anyone can see where quakes cluster and which were the largest."
 ---
 
 
