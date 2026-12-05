@@ -55,6 +55,12 @@ Each fix is written up in a data-lineage appendix: what was wrong, what changed,
 
 With the fixes in place, I compared sales against targets across six stores. The team compared members' visualizations at the end of the course to choose the ones used for business recommendations.
 
+### Dashboard story
+
+My Tableau story for Stores 5 and 8 (two pages: sales trends and product mix, then targets, bonus allocation and the multi-store-state question).
+
+<iframe seamless frameborder="0" src="https://public.tableau.com/views/IMT577_DW_Ben_Cheng_Dashboard_Story/Stores5and8AnalysisStory?:embed=yes&:showVizHome=no&:display_count=n" width="100%" height="1000" title="Stores 5 and 8 analysis story"></iframe>
+
 ### Team recommendations
 
 The group presentation (Aditi Anthapur, Ben Cheng, Selena Pol) looked at Stores 5 and 8 and made these recommendations:
