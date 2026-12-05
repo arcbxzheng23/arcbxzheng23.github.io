@@ -4,6 +4,7 @@ title: Medicare Inpatient Cost Variation (Databricks Lakehouse)
 image: "/posts/cms-pipeline-cover.png"
 tags: [Databricks, Spark SQL, Python, Data Engineering]
 featured: true
+in_progress: true
 headline: "Medicare pays hospitals very different amounts for the same inpatient procedure. I'm building a Databricks pipeline on 146K CMS records to show which hospitals and regions are the outliers, and where savings are most likely."
 ---
 
