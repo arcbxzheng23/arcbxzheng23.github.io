@@ -75,7 +75,7 @@ The group presentation (Aditi Anthapur, Ben Cheng, Selena Pol) looked at Stores 
 
 # 04. Selected SQL
 
-Excerpts from my fact-load submission (assignment 7.11), trimmed for length.
+Excerpts from my fact-load submission (assignment 7.11), trimmed for length. The full SQL, including the staging notes and all 14 access-layer views, is on [GitHub](https://github.com/arcbxzheng23/snowflake-sales-vs-targets-warehouse).
 
 ### Loading actual sales into the fact table
 
