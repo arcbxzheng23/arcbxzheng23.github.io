@@ -31,6 +31,9 @@ layout: default
                         </div>
                     </div>
                 </div>
+                {% if page.image %}
+                <figure style="margin:0 0 32px;"><img src="{{ page.image | prepend: '/img' }}" alt="{{ page.title | escape }}" style="width:100%;height:auto;border-radius:10px;display:block;"></figure>
+                {% endif %}
                 <div class="post-body">
                     {{ content }}
                 </div>
